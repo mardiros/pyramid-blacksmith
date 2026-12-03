@@ -8,7 +8,7 @@ from blacksmith import (
     PrometheusMetrics,
     SyncAbstractServiceDiscovery,
     SyncAbstractTransport,
-    SyncClient,
+    SyncBaseClient,
     SyncClientFactory,
     SyncConsulDiscovery,
     SyncHTTPMiddleware,
@@ -67,7 +67,7 @@ class BlacksmithPrometheusMetricsBuilder:
 
 
 class BlacksmithClientSettingsBuilder(SettingsBuilder):
-    def build(self) -> SyncClientFactory[Any]:
+    def build(self) -> SyncClientFactory[Any, Any]:
         sd = self.build_sd_strategy()
         timeout = self.get_timeout()
         proxies = self.get_proxies()
@@ -75,7 +75,7 @@ class BlacksmithClientSettingsBuilder(SettingsBuilder):
         transport = self.build_transport()
         collection_parser = self.build_collection_parser()
         error_parser = self.build_error_parser()
-        ret: SyncClientFactory[Any] = SyncClientFactory(
+        ret: SyncClientFactory[Any, Any] = SyncClientFactory(
             sd,
             timeout=timeout,
             proxies=proxies,
@@ -270,19 +270,19 @@ class PyramidBlacksmith:
     def __init__(
         self,
         request: Request,
-        clients: dict[str, SyncClientFactory[Any]],
+        clients: dict[str, SyncClientFactory[Any, Any]],
         middleware_factories: dict[str, list[AbstractMiddlewareFactoryBuilder]],
     ):
         self.request = request
         self.clients = clients
         self.middleware_factories = middleware_factories
 
-    def __getattr__(self, name: str) -> Callable[[str], SyncClient[Any]]:
+    def __getattr__(self, name: str) -> Callable[[str], SyncBaseClient[Any]]:
         """
         Return the blacksmith client factory named in the configuration.
         """
 
-        def get_client(client_name: str) -> SyncClient[Any]:
+        def get_client(client_name: str) -> SyncBaseClient[Any]:
             try:
                 client_factory = self.clients[name]
             except KeyError as k:

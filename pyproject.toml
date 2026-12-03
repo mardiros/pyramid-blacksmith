@@ -15,11 +15,11 @@ description = "Pyramid Bindings for Blacksmith"
 license = { text = "MIT License" }
 name = "pyramid-blacksmith"
 readme = "README.rst"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 version = "5.1.0"
 
 dependencies = [
-    "blacksmith >=5.0.0,<6",
+    "blacksmith >=6.0.0,<7",
     "pyramid >1.10,<3",
     "prometheus-client >= 0.17,<1",
 ]
@@ -45,7 +45,7 @@ Changelog = "https://mardiros.github.io/pyramid-blacksmith/user/changelog.html"
 
 [dependency-groups]
 dev = [
-    "mypy >=1.4.1,<2",
+    "mypy >=2.4,<3",
     "pytest >=8.3.3,<9",
     "pytest-cov >=6.0.0,<7",
     "redis >=5.0.4,<6",
