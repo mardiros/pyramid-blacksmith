@@ -42,7 +42,7 @@ cov test_suite=default_test_suite:
     xdg-open htmlcov/index.html
 
 release major_minor_patch: test && changelog
-    uvx --with=pdm,pdm-bump --python-preference system pdm bump {{major_minor_patch}}
+    uv version --bump {{major_minor_patch}}
 
 changelog:
     uv run python scripts/write_changelog.py
@@ -52,7 +52,7 @@ changelog:
     $EDITOR CHANGELOG.rst
 
 publish:
-    git commit -am "Release $(uv run scripts/get_version.py)"
-    git tag "v$(uv run scripts/get_version.py)"
-    git push origin "v$(uv run scripts/get_version.py)"
+    git commit -am "Release $(uv version --short --no-color)"
+    git tag "v$(uv version --short --no-color)"
+    git push origin "v$(uv version --short --no-color)"
     git push origin main

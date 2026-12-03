@@ -1,3 +1,8 @@
+6.0.0 - Released on 2026-12-03
+------------------------------
+* Migrate to blacksmith 6.
+* Drop support of python 3.10.
+
 5.1.0 - Released on 2025-12-22
 ------------------------------
 * Drop zipkin support.
