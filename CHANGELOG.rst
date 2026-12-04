@@ -1,3 +1,7 @@
+6.0.1 - Released on 2026-12-04
+------------------------------
+* Add python 3.15 compat.
+
 6.0.0 - Released on 2026-12-03
 ------------------------------
 * Migrate to blacksmith 6.
