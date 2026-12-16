@@ -50,7 +50,7 @@ class CircuitBreakerBuilder(AbstractMiddlewareBuilder):
         uow_kwargs = list_to_dict(self.settings, f"{self.prefix}.uow")
         kwargs["uow"] = uow_cls(**uow_kwargs)
         kwargs["metrics"] = self.metrics
-        return SyncCircuitBreakerMiddleware(**kwargs)  # type: ignore
+        return SyncCircuitBreakerMiddleware(**kwargs)
 
 
 class HTTPCacheBuilder(AbstractMiddlewareBuilder):
@@ -69,11 +69,11 @@ class HTTPCacheBuilder(AbstractMiddlewareBuilder):
         policy_key = settings.get("policy", f"{mod}:CacheControlPolicy")
         policy_params = list_to_dict(self.settings, f"{self.prefix}.policy")
         policy_cls = resolve_entrypoint(policy_key)
-        kwargs["policy"] = policy_cls(**policy_params)  # type: ignore
+        kwargs["policy"] = policy_cls(**policy_params)
 
         srlz_key = settings.get("serializer", "json")
-        kwargs["serializer"] = resolve_entrypoint(srlz_key)  # type: ignore
-        kwargs["metrics"] = self.metrics  # type: ignore
+        kwargs["serializer"] = resolve_entrypoint(srlz_key)
+        kwargs["metrics"] = self.metrics
         return SyncHTTPCacheMiddleware(**kwargs)  # type: ignore
 
 
