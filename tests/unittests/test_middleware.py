@@ -70,9 +70,9 @@ def test_circuit_breaker(params: dict[str, Any], metrics: PrometheusMetrics):
     circuit = builder.build()
     assert circuit.circuit_breaker.default_threshold == params["expected_threshold"]
     assert circuit.circuit_breaker.default_ttl == params["expected_ttl"]
-    assert len(circuit.circuit_breaker.listeners) == 1  # type: ignore
+    assert len(circuit.circuit_breaker.listeners) == 1
     assert isinstance(
-        next(iter(circuit.circuit_breaker.listeners.keys())),  # type: ignore
+        next(iter(circuit.circuit_breaker.listeners.keys())),
         PrometheusHook,
     )
     assert isinstance(circuit.circuit_breaker.uow, params["expected_uow"])
@@ -139,7 +139,7 @@ def test_http_caching_builder(params: dict[str, Any], metrics: PrometheusMetrics
     assert isinstance(caching._policy, params["expected_policy"])
     assert caching._serializer is params["expected_serializer"]
     assert (
-        getattr(caching._policy, params["expected_policy_param"][0])  # type: ignore
+        getattr(caching._policy, params["expected_policy_param"][0])
         == params["expected_policy_param"][1]
     )
 

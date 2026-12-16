@@ -105,7 +105,7 @@ class BlacksmithClientSettingsBuilder(SettingsBuilder):
     def build_sd_nomad(self) -> SyncNomadDiscovery:
         key = f"{self.prefix}.nomad_sd_config"
         kwargs = list_to_dict(self.settings, key)
-        return SyncNomadDiscovery(**kwargs)  # type: ignore
+        return SyncNomadDiscovery(**kwargs)
 
     def build_sd_router(self) -> SyncRouterDiscovery:
         key = f"{self.prefix}.router_sd_config"
@@ -165,9 +165,9 @@ class BlacksmithClientSettingsBuilder(SettingsBuilder):
         if not value:
             return CollectionParser
         if isinstance(value, type) and issubclass(value, CollectionParser):
-            return value  # type: ignore
+            return value
         cls = resolve_entrypoint(value)
-        return cls  # type: ignore
+        return cls
 
     def build_error_parser(self) -> AbstractErrorParser[Any]:
         value = self.settings.get(f"{self.prefix}.error_parser")

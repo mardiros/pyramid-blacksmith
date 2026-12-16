@@ -24,7 +24,9 @@ def config(params: dict[str, Any]):
 @pytest.fixture
 def dummy_request(config: Configurator) -> Generator[DummyRequest, None, None]:
     req = DummyRequest(config=config)
-    exts: IRequestExtensions = config.registry.queryUtility(IRequestExtensions)
+    exts: IRequestExtensions = config.registry.queryUtility(  # type: ignore
+        IRequestExtensions,
+    )
     apply_request_extensions(req, exts)
     yield req
     testing.tearDown()

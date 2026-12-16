@@ -66,7 +66,7 @@ def test_includeme(config: dict[str, Any], registry: CollectorRegistry):
 
 @pytest.mark.parametrize(
     "params",
-    [  # type: ignore
+    [
         {
             "settings": {
                 "blacksmith.client.service_discovery": "router",
@@ -170,9 +170,9 @@ def test_req_attr(
     if params["expected"]["proxies"]:
         assert (
             params["expected"]["proxies"]["http://"]._pool._proxy_url
-            == dummy_request.blacksmith.clients["client"]  # type: ignore
+            == dummy_request.blacksmith.clients["client"]
             .transport.proxies["http://"]
-            ._pool._proxy_url  # type: ignore
+            ._pool._proxy_url
         )
     else:
         assert dummy_request.blacksmith.clients["client"].transport.proxies is None
@@ -392,7 +392,7 @@ def test_build_sd_consul(params: dict[str, Any], metrics: PrometheusMetrics):
     sd = builder.build_sd_consul()
     assert isinstance(sd, SyncConsulDiscovery)
     if "consul_token" in params["expected"]:
-        assert len(sd.blacksmith_cli.middlewares) == 1  # type: ignore
+        assert len(sd.blacksmith_cli.middlewares) == 1
         assert isinstance(
             sd.blacksmith_cli.middlewares[0],
             SyncHTTPBearerMiddleware,
@@ -401,7 +401,7 @@ def test_build_sd_consul(params: dict[str, Any], metrics: PrometheusMetrics):
             "Authorization": "Bearer abc"
         }
     else:
-        assert len(sd.blacksmith_cli.middlewares) == 0  # type: ignore
+        assert len(sd.blacksmith_cli.middlewares) == 0
 
     assert sd.service_name_fmt == params["expected"]["service_name_fmt"]
     assert sd.service_url_fmt == params["expected"]["service_url_fmt"]
@@ -663,12 +663,12 @@ def test_metrics_builder(params: dict[str, Any], registry: CollectorRegistry):
         metric.blacksmith_cache_latency_seconds._kwargs["buckets"]
         == params["expected_blacksmith_cache_latency_seconds"]
     )
-    builder.__class__._instance = None  # type: ignore
+    builder.__class__._instance = None
 
 
 @pytest.mark.parametrize(
     "params",
-    [  # type: ignore
+    [
         {
             "settings": {},
             "expected": [],

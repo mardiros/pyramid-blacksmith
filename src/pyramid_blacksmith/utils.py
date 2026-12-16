@@ -1,5 +1,5 @@
 import importlib
-from typing import Any
+from typing import Any, cast
 
 from pyramid.exceptions import ConfigurationError
 from pyramid.settings import aslist
@@ -42,7 +42,7 @@ def list_to_dict(
                 raise ConfigurationError(
                     f"Invalid value {param} in {setting}[{idx}]"
                 ) from exc
-    return dict_
+    return cast(Settings, dict_)
 
 
 def resolve_entrypoint(path: str) -> Any:
