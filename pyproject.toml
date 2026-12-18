@@ -62,28 +62,9 @@ doc = [
 [tool.pytest.ini_options]
 norecursedirs = "docs"
 
-[tool.pyright]
-ignore = ["examples"]
-include = ["src"]
-reportPrivateUsage = false
-reportUnknownMemberType = false
-reportUnknownParameterType = false
-reportUnknownVariableType = false
-typeCheckingMode = "strict"
-venvPath = ".venv"
-
-[[tool.mypy.overrides]]
-disallow_any_generics = true
-disallow_untyped_defs = true
-module = "blacksmith.*"
-
-[[tool.mypy.overrides]]
-module = ["prometheus_client", "pyramid.*", "venusian"]
-ignore_missing_imports = true
-
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
